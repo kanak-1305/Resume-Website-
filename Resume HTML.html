@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanak Meshram — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+
+    /* ─── RESET & ELEMENT SELECTORS ─── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fdf6f0;
+      color: #2d2338;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Nunito', sans-serif; font-weight: 900; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    section { padding: 80px 24px; }
+
+    /* ─── CSS VARIABLES ─── */
+    :root {
+      --coral:    #ff6b6b;
+      --orange:   #ff9a3c;
+      --yellow:   #ffd166;
+      --mint:     #06d6a0;
+      --sky:      #4cc9f0;
+      --lavender: #b388ff;
+      --pink:     #f72585;
+      --cream:    #fdf6f0;
+      --dark:     #2d2338;
+      --mid:      #6b5e78;
+    }
+
+    /* ═══════════════════════════
+       ID: NAVBAR
+    ═══════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(253,246,240,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(255,107,107,0.15);
+    }
+
+    #navbar .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, var(--coral), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #navbar ul {
+      display: flex;
+      gap: 8px;
+    }
+
+    #navbar ul li a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      color: var(--mid);
+      transition: all 0.2s;
+    }
+
+    #navbar ul li a:hover {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    /* ═══════════════════════════
+       ID: HERO
+    ═══════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 100px 48px 60px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #fff5f0 0%, #ffeaf6 40%, #eef6ff 100%);
+    }
+
+    /* blob decorations */
+    #hero .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    #hero .blob-1 { width:420px; height:420px; background: var(--coral);    top:-80px;  left:-100px; }
+    #hero .blob-2 { width:320px; height:320px; background: var(--lavender); top:60px;   right:-60px; }
+    #hero .blob-3 { width:260px; height:260px; background: var(--sky);      bottom:20px; left:30%;   }
+
+    #hero .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    /* name */
+    #hero .hero-name h1 {
+      font-size: clamp(3.2rem, 8vw, 5.8rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--dark);
+    }
+
+    #hero .hero-name h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--pink) 50%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #hero .hero-name .tagline {
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--mid);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #hero .hero-name .tagline .live-dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(6,214,160,0.6);
+      animation: ripple 1.6s infinite;
+    }
+
+    /* contact card */
+    #hero .contact-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 60px rgba(45,35,56,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 250px;
+    }
+
+    #hero .contact-card .c-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--mid);
+    }
+
+    #hero .contact-card .c-row .c-ico {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    #hero .contact-card .c-row .c-ico.loc    { background: #fff0e6; }
+    #hero .contact-card .c-row .c-ico.mail   { background: #ffe8f0; }
+    #hero .contact-card .c-row .c-ico.link   { background: #e8f4ff; }
+    #hero .contact-card .c-row a:hover       { color: var(--coral); }
+
+    /* ═══════════════════════════
+       ID: MAIN
+    ═══════════════════════════ */
+    #main {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* ═══════════════════════════
+       CLASS: SECTION TITLE
+    ═══════════════════════════ */
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .sec-title .pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sec-title h2 {
+      font-size: 1.7rem;
+      color: var(--dark);
+    }
+
+    .sec-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(45,35,56,0.08), transparent);
+    }
+
+    /* pill colours */
+    .pill.coral    { background: linear-gradient(135deg, var(--coral), var(--orange)); }
+    .pill.violet   { background: linear-gradient(135deg, var(--lavender), var(--pink)); }
+    .pill.teal     { background: linear-gradient(135deg, var(--mint), var(--sky)); }
+    .pill.warm     { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
+    .pill.green    { background: linear-gradient(135deg, #06d6a0, #0cb87e); }
+
+    /* ═══════════════════════════
+       SECTION: ABOUT
+    ═══════════════════════════ */
+    #about {
+      background: linear-gradient(135deg, #fff5f0, #ffeaf6);
+    }
+
+    #about .about-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 40px rgba(255,107,107,0.1);
+      border-left: 6px solid var(--coral);
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--mid);
+    }
+
+    #about .about-card strong {
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════
+       SECTION: SKILLS
+    ═══════════════════════════ */
+    #skills {
+      background: linear-gradient(135deg, #f0f8ff, #f3eeff);
+    }
+
+    #skills .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .skill-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 100px;
+      color: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .skill-badge:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    .skill-badge.b1 { background: linear-gradient(135deg, #ff6b6b, #ff9a3c); }
+    .skill-badge.b2 { background: linear-gradient(135deg, #f72585, #b388ff); }
+    .skill-badge.b3 { background: linear-gradient(135deg, #4cc9f0, #06d6a0); }
+    .skill-badge.b4 { background: linear-gradient(135deg, #ffd166, #ff9a3c); }
+
+    /* ═══════════════════════════
+       SECTION: EXPERIENCE
+    ═══════════════════════════ */
+    #experience {
+      background: linear-gradient(135deg, #fffbf0, #fff0f6);
+    }
+
+    /* ═══════════════════════════
+       SECTION: EDUCATION
+    ═══════════════════════════ */
+    #education {
+      background: linear-gradient(135deg, #f0fff8, #f0f8ff);
+    }
+
+    /* ─── SHARED ENTRY CARD ─── */
+    .entry-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 36px;
+      box-shadow: 0 8px 40px rgba(45,35,56,0.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .entry-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 56px rgba(45,35,56,0.13);
+    }
+
+    .entry-card .stripe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 6px;
+    }
+
+    .entry-card .stripe.coral-stripe  { background: linear-gradient(90deg, var(--coral), var(--orange), var(--yellow)); }
+    .entry-card .stripe.teal-stripe   { background: linear-gradient(90deg, var(--mint), var(--sky), var(--lavender)); }
+
+    .entry-card .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .entry-card .entry-role {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .entry-card .entry-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 100px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .entry-card .entry-badge.now  { background: linear-gradient(135deg, var(--mint), #0cb87e); }
+    .entry-card .entry-badge.curr { background: linear-gradient(135deg, var(--sky), var(--lavender)); }
+
+    .entry-card .entry-org {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .entry-card .entry-org.coral-text { color: var(--coral); }
+    .entry-card .entry-org.teal-text  { color: var(--mint);  }
+
+    .entry-card .entry-desc {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--mid);
+    }
+
+    /* ═══════════════════════════
+       SECTION: HOBBIES
+    ═══════════════════════════ */
+    #hobbies {
+      background: linear-gradient(135deg, #fff8e6, #ffeaf6);
+    }
+
+    #hobbies .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .hobby-card {
+      border-radius: 24px;
+      padding: 32px;
+      transition: transform 0.3s;
+    }
+
+    .hobby-card:hover { transform: translateY(-6px); }
+
+    .hobby-card.sports-card {
+      background: linear-gradient(145deg, #fff3e8, #ffe0f0);
+      border: 2px solid rgba(255,107,107,0.2);
+    }
+
+    .hobby-card.music-card {
+      background: linear-gradient(145deg, #eef4ff, #f3e8ff);
+      border: 2px solid rgba(179,136,255,0.25);
+    }
+
+    .hobby-card .hc-emoji {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hobby-card .hc-name {
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .sports-card .hc-name { color: var(--coral); }
+    .music-card  .hc-name { color: var(--lavender); }
+
+    .hobby-card .hc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hobby-card .hc-chips span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 100px;
+    }
+
+    .sports-card .hc-chips span {
+      background: rgba(255,107,107,0.12);
+      color: #d94f4f;
+    }
+
+    .music-card .hc-chips span {
+      background: rgba(179,136,255,0.15);
+      color: #7c4dcc;
+    }
+
+    /* ═══════════════════════════
+       CLASS: FOOTER
+    ═══════════════════════════ */
+    .site-footer {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+    }
+
+    .site-footer .footer-name {
+      background: linear-gradient(90deg, var(--coral), var(--pink), var(--lavender));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes ripple {
+      0%   { box-shadow: 0 0 0 0   rgba(6,214,160,0.55); }
+      70%  { box-shadow: 0 0 0 10px rgba(6,214,160,0);   }
+      100% { box-shadow: 0 0 0 0   rgba(6,214,160,0);    }
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(30px); }
+      to   { opacity:1; transform: translateY(0);    }
+    }
+
+    #hero .hero-inner  { animation: fadeUp 0.9s ease both; }
+    #about .about-card { animation: fadeUp 0.7s ease both 0.1s; }
+    #skills .skills-wrap { animation: fadeUp 0.7s ease both 0.15s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 660px) {
+      #navbar        { padding: 0 20px; }
+      #navbar ul     { gap: 4px; }
+      #navbar ul li a { padding: 5px 10px; font-size: 0.72rem; }
+      #hero          { padding: 90px 20px 48px; }
+      section        { padding: 60px 20px; }
+      #main          { padding: 0; }
+      .entry-card    { padding: 24px 22px; }
+      .about-card    { padding: 26px 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="nav-logo">Kanak Meshram</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-name">
+      <h1>Kanak<br><em>Meshram</em></h1>
+      <div class="tagline">
+        <span class="live-dot"></span>
+        Currently working · Assistant Manager at Concentrix
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="c-row">
+        <div class="c-ico loc">📍</div>
+        <span>Pune, Maharashtra, India</span>
+      </div>
+      <div class="c-row">
+        <div class="c-ico mail">✉️</div>
+        <a href="/cdn-cgi/l/email-protection#ef848e818e84828a9c879d8e82dcd9dbaf88828e8683c18c8082"><span class="__cf_email__" data-cfemail="6308020d02080e06100b11020e50555723040e020a0f4d000c0e">[email&#160;protected]</span></a>
+      </div>
+      <div class="c-row">
+        <div class="c-ico link">🔗</div>
+        <a href="https://www.linkedin.com/in/kanak-meshram-59ab58243" target="_blank">LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-title">
+      <span class="pill coral">About</span>
+      <h2>Who I Am</h2>
+    </div>
+    <div class="about-card">
+      I'm <strong>Kanak Meshram</strong> — currently working as an <strong>Assistant Manager at Concentrix</strong> where I manage a team, drive performance, handle supervisor calls, and oversee customer service operations. At the same time, I'm pursuing a <strong>Bachelor of Business Administration in Digital Business &amp; Entrepreneurship</strong> from <strong>IIM Bangalore</strong> — balancing real-world leadership with academic growth every single day.
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-title">
+      <span class="pill violet">Skills</span>
+      <h2>What I Bring</h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="skill-badge b1">Team Management</div>
+      <div class="skill-badge b2">Performance Analysis</div>
+      <div class="skill-badge b3">Customer Service Operations</div>
+      <div class="skill-badge b4">Communication</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-title">
+      <span class="pill warm">Experience</span>
+      <h2>Where I'm Working</h2>
+    </div>
+    <div class="entry-card">
+      <div class="stripe coral-stripe"></div>
+      <div class="entry-top">
+        <div class="entry-role">Assistant Manager</div>
+        <div class="entry-badge now">🟢 Currently Working · Jun 2024 – Present</div>
+      </div>
+      <div class="entry-org coral-text">Concentrix</div>
+      <div class="entry-desc">
+        Managing a high-performing team with a sharp focus on operational excellence. Day-to-day responsibilities include driving KPIs, handling escalated supervisor calls, conducting performance reviews, and overseeing end-to-end customer service operations to ensure consistent quality delivery.
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-title">
+      <span class="pill teal">Education</span>
+      <h2>Where I'm Studying</h2>
+    </div>
+    <div class="entry-card">
+      <div class="stripe teal-stripe"></div>
+      <div class="entry-top">
+        <div class="entry-role">BBA — Digital Business &amp; Entrepreneurship</div>
+        <div class="entry-badge curr">📚 Currently Studying · Sep 2025 – Present</div>
+      </div>
+      <div class="entry-org teal-text">Indian Institute of Management (IIM) Bangalore</div>
+      <div class="entry-desc">
+        Pursuing a Bachelor of Business Administration with a specialisation in Digital Business and Entrepreneurship at one of India's most prestigious institutions — building a strong foundation in business strategy, digital tools, and entrepreneurial thinking alongside real-world work experience.
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <div class="sec-title">
+      <span class="pill green">Hobbies</span>
+      <h2>What I Love</h2>
+    </div>
+    <div class="hobbies-grid">
+
+      <div class="hobby-card sports-card">
+        <span class="hc-emoji">🏅</span>
+        <div class="hc-name">Sports</div>
+        <div class="hc-chips">
+          <span>Fencing</span>
+          <span>Badminton</span>
+          <span>Cricket</span>
+          <span>Boxing</span>
+          <span>Football</span>
+          <span>Swimming</span>
+          <span>Karate</span>
+          <span>Taekwondo</span>
+        </div>
+      </div>
+
+      <div class="hobby-card music-card">
+        <span class="hc-emoji">🎵</span>
+        <div class="hc-name">Music &amp; Singing</div>
+        <div class="hc-chips">
+          <span>Listening to Music</span>
+          <span>Singing</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  Made with 
